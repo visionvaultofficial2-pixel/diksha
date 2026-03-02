@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Diksha ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Poppins', sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background: linear-gradient(-45deg,#ff9a9e,#ff758c,#ff7eb3,#ffc3a0,#ffb6c1);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+h1{
+font-size:28px;
+margin-bottom:20px;
+animation:fadeIn 2s ease;
+}
+
+p{
+max-width:500px;
+margin-bottom:20px;
+line-height:1.6;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4f81;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 15px rgba(255,255,255,0.6);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-100vh); opacity:0;}
+}
+
+/* Teddy */
+.teddy{
+width:120px;
+animation:heartbeat 1.5s infinite;
+margin-bottom:20px;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.1);}
+}
+
+/* Hidden Section */
+.hidden{
+display:none;
+}
+
+/* Holi Colors Splash */
+.colorSplash{
+position:fixed;
+width:150px;
+height:150px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(255,255,255,0.8),transparent);
+animation:splash 2s ease-out forwards;
+}
+
+@keyframes splash{
+0%{transform:scale(0); opacity:1;}
+100%{transform:scale(5); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Suspense Section -->
+<section id="start">
+<h1>Ek choti si baat thi... 💭</h1>
+<p>4 din se kuch special bana raha tha...  
+Shayad tum soch bhi nahi sakti...  
+But aaj batana zaroori hai.</p>
+<button onclick="reveal()">Click if you're ready 💖</button>
+</section>
+
+<!-- Reveal Section -->
+<section id="reveal" class="hidden">
+<img src="https://i.imgur.com/6oKpK5C.png" class="teddy">
+<h1>Happy Holi Diksha ❤️🌸</h1>
+<p>
+Tum meri life ka sabse pyaara rang ho.  
+Holi ke iss special din par bas itna kehna hai —  
+Jitne bhi rang aaj udte hain,  
+Sab se khoobsurat rang tum ho 💗
+</p>
+
+<p>
+Chahe hasi ho, gussa ho, ya pyaari si ladai,  
+Har moment tumhare saath hi special lagta hai.  
+Happy Holi meri favourite insaan 🌈✨
+</p>
+
+<button onclick="holiSplash()">Throw Color 🎨</button>
+</section>
+
+<script>
+function reveal(){
+document.getElementById("start").style.display="none";
+document.getElementById("reveal").style.display="flex";
+}
+
+/* Floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},800);
+
+/* Holi splash effect */
+function holiSplash(){
+let splash=document.createElement("div");
+splash.className="colorSplash";
+splash.style.left=Math.random()*100+"vw";
+splash.style.top=Math.random()*100+"vh";
+splash.style.background="radial-gradient(circle,"+
+["#ff4f81","#ff9a00","#00c3ff","#7effa1","#ff66ff"][Math.floor(Math.random()*5)]
++",transparent)";
+document.body.appendChild(splash);
+setTimeout(()=>splash.remove(),2000);
+}
+</script>
+
+</body>
+</html>
